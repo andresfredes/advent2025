@@ -1,5 +1,5 @@
 {
-    "name": "<Your Project Name>",
+    "name": "Advent of Code 2025",
     "build": {
         "dockerfile": "Dockerfile"
     },
