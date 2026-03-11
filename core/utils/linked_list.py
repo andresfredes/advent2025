@@ -20,7 +20,18 @@ class Circular_Linked_List(Generic[T]):
         self.head: Node[T] | None = None
 
     def append(self, value: T) -> None:
-        raise NotImplementedError
+        new_node = Node(value)
+        if self.head is None:
+            self.head = new_node
+            new_node.next = new_node
+            new_node.prev = new_node
+        else:
+            assert self.head.prev is not None
+            tail = self.head.prev
+            tail.next = new_node
+            new_node.prev = tail
+            new_node.next = self.head
+            self.head.prev = new_node
 
 
 class Doubly_Linked_List(Generic[T]):
